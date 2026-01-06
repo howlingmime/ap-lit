@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AP English Prep Hub</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo" onclick="showSubjectSelect()">AP English Prep Hub</h1>
+            <nav class="nav" id="main-nav">
+                <button class="nav-btn" data-view="subjects" onclick="showSubjectSelect()">Subjects</button>
+                <button class="nav-btn" data-view="home" onclick="showHome()">Units</button>
+                <button class="nav-btn" data-view="practice" onclick="showUnitSelect('practice')">Practice</button>
+                <button class="nav-btn" data-view="flashcards" onclick="showUnitSelect('flashcards')">Flashcards</button>
+                <button class="nav-btn" data-view="summaries" onclick="showUnitSelect('summaries')">Summaries</button>
+                <button class="nav-btn" data-view="progress" onclick="showProgress()">Progress</button>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Subject Select View -->
+            <section id="subject-select-view" class="view active">
+                <div class="hero">
+                    <h2>Choose Your AP English Course</h2>
+                    <p>Practice questions, literary analysis, and rhetorical strategies aligned with College Board curriculum</p>
+                </div>
+                <div class="subject-grid" id="subject-grid">
+                    <!-- Subjects populated by JS -->
+                </div>
+            </section>
+
+            <!-- Home View (Units for selected subject) -->
+            <section id="home-view" class="view">
+                <div class="hero">
+                    <button class="back-btn" onclick="showSubjectSelect()" style="position: absolute; left: 2rem; top: 50%; transform: translateY(-50%);">&larr; All Subjects</button>
+                    <h2 id="subject-title">AP Literature</h2>
+                    <p id="subject-description">Practice questions, flashcards, and summaries for all units</p>
+                </div>
+                <div class="unit-grid">
+                    <!-- Units populated by JS -->
+                </div>
+            </section>
+
+            <!-- Unit Select View -->
+            <section id="unit-select-view" class="view">
+                <h2 id="unit-select-title">Select a Unit</h2>
+                <div class="unit-list">
+                    <!-- Units populated by JS -->
+                </div>
+            </section>
+
+            <!-- Practice View -->
+            <section id="practice-view" class="view">
+                <div class="practice-header">
+                    <button class="back-btn" onclick="showUnitSelect('practice')">&larr; Back</button>
+                    <h2 id="practice-title">Unit 1: Practice</h2>
+                    <div class="progress-indicator">
+                        <span id="question-num">1</span> / <span id="total-questions">10</span>
+                    </div>
+                </div>
+                <div class="question-container">
+                    <div class="question-text" id="question-text"></div>
+                    <div class="options-container" id="options-container"></div>
+                    <div class="feedback" id="feedback"></div>
+                    <div class="explanation" id="explanation"></div>
+                    <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next Question</button>
+                </div>
+                <div class="quiz-complete" id="quiz-complete">
+                    <h3>Quiz Complete!</h3>
+                    <div class="score-display">
+                        <span id="final-score">0</span> / <span id="final-total">10</span>
+                    </div>
+                    <p id="score-message"></p>
+                    <button class="btn-primary" onclick="restartQuiz()">Try Again</button>
+                    <button class="btn-secondary" onclick="showUnitSelect('practice')">Choose Another Unit</button>
+                </div>
+            </section>
+
+            <!-- Flashcards View -->
+            <section id="flashcards-view" class="view">
+                <div class="flashcard-header">
+                    <button class="back-btn" onclick="showUnitSelect('flashcards')">&larr; Back</button>
+                    <h2 id="flashcard-title">Unit 1: Flashcards</h2>
+                    <div class="progress-indicator">
+                        <span id="card-num">1</span> / <span id="total-cards">10</span>
+                    </div>
+                </div>
+                <div class="flashcard-container">
+                    <div class="flashcard" id="flashcard" onclick="flipCard()">
+                        <div class="flashcard-inner">
+                            <div class="flashcard-front">
+                                <p id="card-front"></p>
+                            </div>
+                            <div class="flashcard-back">
+                                <p id="card-back"></p>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="flip-hint">Click card to flip</p>
+                    <div class="flashcard-controls">
+                        <button class="btn-secondary" onclick="prevCard()">&larr; Previous</button>
+                        <button class="btn-secondary" onclick="shuffleCards()">Shuffle</button>
+                        <button class="btn-primary" onclick="nextCard()">Next &rarr;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Summaries View -->
+            <section id="summaries-view" class="view">
+                <div class="summary-header">
+                    <button class="back-btn" onclick="showUnitSelect('summaries')">&larr; Back</button>
+                    <h2 id="summary-title">Unit 1: Summary</h2>
+                </div>
+                <div class="summary-content" id="summary-content">
+                    <!-- Summary content populated by JS -->
+                </div>
+            </section>
+
+            <!-- Progress View -->
+            <section id="progress-view" class="view">
+                <h2>Your Progress</h2>
+                <div class="subject-tabs" id="progress-tabs">
+                    <!-- Subject tabs populated by JS -->
+                </div>
+                <div class="progress-stats">
+                    <div class="stat-card">
+                        <h3 id="total-answered">0</h3>
+                        <p>Questions Answered</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="total-correct">0</h3>
+                        <p>Correct Answers</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="accuracy">0%</h3>
+                        <p>Accuracy</p>
+                    </div>
+                </div>
+                <div class="unit-progress">
+                    <h3>Progress by Unit</h3>
+                    <div id="unit-progress-list">
+                        <!-- Unit progress populated by JS -->
+                    </div>
+                </div>
+                <button class="btn-danger" onclick="resetProgress()">Reset All Progress</button>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>AP English Prep Hub &copy; 2025 | Content sourced from College Board, Poetry Foundation, literary criticism</p>
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
